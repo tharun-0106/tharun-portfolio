@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tharun D — Software Engineer</title>
+  <meta name="description" content="Tharun D — Computer Science undergrad at Amrita Vishwa Vidyapeetham building fault-tolerant backends in Go, Java and Python, and the interfaces on top of them." />
+  <meta name="author" content="Tharun D" />
+  <meta name="theme-color" content="#0a0a0b" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tharun D — Software Engineer" />
+  <meta property="og:description" content="Backends that hold up under failure, and interfaces people enjoy using. LedgerLine, Apex Atlas, AI Investment Analyst, Ambient Studio, Clipr." />
+  <meta property="og:url" content="https://tharun-0106.github.io/tharun-portfolio/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="canonical" href="https://tharun-0106.github.io/tharun-portfolio/" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23ff6b2c'/><text x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%230a0a0b'>t</text></svg>" />
+
+  <!-- Runs before first paint: picks the theme (no flash) and decides whether to show the intro -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var saved = null, seen = null;
+      try { saved = localStorage.getItem('portfolio-theme'); seen = sessionStorage.getItem('preloaded'); } catch (e) {}
+      root.setAttribute('data-theme', saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      root.classList.add(seen || reduce ? 'no-preload' : 'is-loading');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/projects.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+
+  <script src="js/theme.js" defer></script>
+  <script src="js/effects.js" defer></script>
+  <script src="js/projects.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#work">Skip to content</a>
+
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></g></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-cert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 13.8-1.5 7.2 5-3 5 3-1.5-7.2"/><path d="m9.6 9 1.6 1.6 3.2-3.2"/></g></symbol>
+    </defs>
+  </svg>
+
+  <!-- ===================== PRELOADER ===================== -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-top"><span>Tharun D — Portfolio</span><span>©2026</span></div>
+    <div class="preloader-words">
+      <span>Backends.</span>
+      <span>Interfaces.</span>
+      <span class="serif">Tharun D.</span>
+    </div>
+    <div class="preloader-bottom">
+      <div class="preloader-bar"><i></i></div>
+      <div class="preloader-count" id="preloaderCount">0</div>
+    </div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav" id="nav">
+    <a href="#top" class="brand" aria-label="Tharun D — home">
+      <span class="brand-mark">t</span>
+      <span class="brand-name">tharun<span>.dev</span></span>
+    </a>
+
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="navLinks">
+        <li class="nav-pill" id="navPill" aria-hidden="true"></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="theme-toggle magnetic" id="themeToggle" type="button" aria-label="Toggle light and dark mode" title="Toggle theme (T)" data-strength="0.4">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <mask id="moonMask">
+            <rect width="24" height="24" fill="#fff" />
+            <circle class="moon-mask-circle" cx="24" cy="4" r="8" fill="#000" />
+          </mask>
+          <circle class="core" cx="12" cy="12" r="8" fill="currentColor" mask="url(#moonMask)" />
+          <g class="sun-rays" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.5 1.5M17.9 17.9l1.5 1.5M4.6 19.4l1.5-1.5M17.9 6.1l1.5-1.5" />
+          </g>
+        </svg>
+      </button>
+      <a href="#contact" class="nav-cta magnetic" data-strength="0.25">Let's talk</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="#work"><small>01</small>Work</a>
+    <a href="#about"><small>02</small>About</a>
+    <a href="#education"><small>03</small>Education</a>
+    <a href="#contact"><small>04</small>Contact</a>
+  </div>
+
+  <main id="top">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-orb"></div>
+        <div class="hero-orb two"></div>
+        <canvas class="hero-canvas" id="heroCanvas"></canvas>
+        <div class="hero-spot" id="heroSpot"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero-top hero-fade" style="--d:.15s">
+          <span class="eyebrow"><span class="dot"></span>Open to internships &amp; collaborations</span>
+          <span class="hero-clock" id="clock">Coimbatore, IN</span>
+        </div>
+
+        <h1 class="hero-name" aria-label="Tharun D." data-cursor="hey 👋">
+          <span class="hn-word" aria-hidden="true"><span class="ch">T</span><span class="ch">h</span><span class="ch">a</span><span class="ch">r</span><span class="ch">u</span><span class="ch">n</span></span>
+          <span class="hn-word serif" aria-hidden="true"><span class="ch">D</span><span class="ch">.</span></span>
+        </h1>
+
+        <div class="hero-bottom">
+          <div class="hero-fade" style="--d:.55s">
+            <p class="hero-lede">I build backends that <em>hold up under failure</em>, and interfaces people actually enjoy using.</p>
+            <p class="hero-text">
+              Computer Science undergrad at <strong>Amrita Vishwa Vidyapeetham</strong>, working in
+              <strong>Go, Java and Python</strong> on top of Postgres. Recently: a payment ledger that took
+              77,054 injected faults without losing a cent, and an F1 explorer that maps every corner of every circuit.
+            </p>
+            <div class="hero-ctas">
+              <a href="#work" class="btn btn-solid magnetic" data-strength="0.2">See selected work
+                <svg class="icon arrow"><use href="#i-arrow" /></svg></a>
+              <a href="https://github.com/tharun-0106" target="_blank" rel="noopener" class="btn btn-ghost magnetic" data-strength="0.2">
+                <svg class="icon"><use href="#i-github" /></svg> GitHub</a>
+              <a href="https://www.linkedin.com/in/tharun0106/" target="_blank" rel="noopener" class="btn btn-ghost magnetic" data-strength="0.3" aria-label="LinkedIn">
+                <svg class="icon"><use href="#i-linkedin" /></svg></a>
+            </div>
+          </div>
+
+          <div class="stats hero-fade" style="--d:.75s">
+            <div class="stat">
+              <div class="stat-num"><span data-count="77054">77,054</span></div>
+              <div class="stat-label">faults injected into LedgerLine, with 0 invariant violations</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num"><span>8–11</span><sup>×</sup></div>
+              <div class="stat-label">throughput from per-shard batched writes on a hot account</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num"><span data-count="5">5</span></div>
+              <div class="stat-label">featured projects, 3 of them live on the web</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num"><span data-count="8.71" data-decimals="2">8.71</span></div>
+              <div class="stat-label">CGPA, B.Tech Computer Science &amp; Engineering</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><i></i></div>
+    </section>
+
+    <!-- ===================== MARQUEE ===================== -->
+    <div class="marquee" aria-label="Technologies I work with">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item">Go</span><span class="marquee-star">✦</span>
+          <span class="marquee-item">Spring Boot</span><span class="marquee-star">✦</span>
+          <span class="marquee-item serif">PostgreSQL</span><span class="marquee-star">✦</span>
+          <span class="marquee-item">FastAPI</span><span class="marquee-star">✦</span>
+          <span class="marquee-item">React</span><span class="marquee-star">✦</span>
+          <span class="marquee-item serif">TypeScript</span><span class="marquee-star">✦</span>
+          <span class="marquee-item">Docker</span><span class="marquee-star">✦</span>
+          <span class="marquee-item">FAISS</span><span class="marquee-star">✦</span>
+          <span class="marquee-item serif">RAG</span><span class="marquee-star">✦</span>
+          <span class="marquee-item">NATS JetStream</span><span class="marquee-star">✦</span>
+          <span class="marquee-item serif">Web Audio</span><span class="marquee-star">✦</span>
+          <span class="marquee-item">Python</span><span class="marquee-star">✦</span>
+          <span class="marquee-item">Java</span><span class="marquee-star">✦</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="marquee-item">Go</span><span class="marquee-star">✦</span>
+          <span class="marquee-item">Spring Boot</span><span class="marquee-star">✦</span>
+          <span class="marquee-item serif">PostgreSQL</span><span class="marquee-star">✦</span>
+          <span class="marquee-item">FastAPI</span><span class="marquee-star">✦</span>
+          <span class="marquee-item">React</span><span class="marquee-star">✦</span>
+          <span class="marquee-item serif">TypeScript</span><span class="marquee-star">✦</span>
+          <span class="marquee-item">Docker</span><span class="marquee-star">✦</span>
+          <span class="marquee-item">FAISS</span><span class="marquee-star">✦</span>
+          <span class="marquee-item serif">RAG</span><span class="marquee-star">✦</span>
+          <span class="marquee-item">NATS JetStream</span><span class="marquee-star">✦</span>
+          <span class="marquee-item serif">Web Audio</span><span class="marquee-star">✦</span>
+          <span class="marquee-item">Python</span><span class="marquee-star">✦</span>
+          <span class="marquee-item">Java</span><span class="marquee-star">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== WORK ===================== -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-label" data-scramble>01 — Selected work</span>
+            <h2 class="section-title">Things I've <span class="serif">built</span></h2>
+          </div>
+          <p class="section-note">Five projects, from payment infrastructure to a lofi focus station. Three are live, so go try them.</p>
+        </div>
+
+        <div class="work-list">
+
+          <!-- 01 · LedgerLine -->
+          <article class="work reveal" style="--pa:#ff6b2c">
+            <div class="work-media v-ledger" aria-hidden="true" data-cursor="Source ↗">
+              <pre class="ledger-ticks" id="ledgerTicks"></pre>
+              <div class="term tilt">
+                <div class="term-bar"><i></i><i></i><i></i><span>make chaos SEEDS=500</span><span class="live">running</span></div>
+                <div class="term-screen">
+                  <div class="term-lines" id="termLines"></div>
+                </div>
+                <div class="term-foot">
+                  <div><b>77,054</b><small>faults injected</small></div>
+                  <div><b style="color:#7ee787">0</b><small>violations I1–I8</small></div>
+                  <div><b>500/500</b><small>tampers caught</small></div>
+                </div>
+              </div>
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-idx">01</span><span class="sep"></span><span>Payments infrastructure</span>
+                <span class="status src"><i></i>Source only</span>
+              </div>
+              <h3 class="work-title">LedgerLine</h3>
+              <p class="work-tagline">A double-entry ledger and payment core with one job: never create, lose or double-charge money, and prove it.</p>
+              <p class="work-desc">
+                Every balance change is a debit and a credit in one transaction, and authorize/capture is a two-phase transfer.
+                Payments use idempotency keys against a mock PSP that misbehaves on purpose. Events leave through a transactional
+                outbox, and the journal is hash-chained. A seeded chaos harness crashes the API and relay mid-request, then checks
+                eight invariants and linearizability after every seed.
+              </p>
+              <ul class="facts">
+                <li><b>0</b><span>invariant violations across 500 chaos seeds</span></li>
+                <li><b>8–11×</b><span>more transfers/s than row locking</span></li>
+                <li><b>1,000</b><span>histories checked, all linearizable</span></li>
+              </ul>
+              <div class="chips">
+                <span class="chip">Go</span><span class="chip">PostgreSQL 16</span><span class="chip">NATS JetStream</span>
+                <span class="chip">Docker</span><span class="chip">Porcupine</span><span class="chip">GitHub Actions</span>
+              </div>
+              <div class="work-links">
+                <a class="btn btn-solid btn-sm" href="https://github.com/tharun-0106/LegderLine" target="_blank" rel="noopener">
+                  <svg class="icon"><use href="#i-github" /></svg> View source <svg class="icon arrow"><use href="#i-arrow" /></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 · Apex Atlas -->
+          <article class="work flip reveal" style="--pa:#ff2d6f">
+            <div class="work-media v-apex" aria-hidden="true" data-cursor="Live ↗">
+              <div class="apex-hud tl"><span class="red">● NEXT GRAND PRIX</span><b id="apexCountdown">05d 14h 22m 41s</b></div>
+              <svg class="apex-svg tilt" viewBox="0 0 420 280">
+                <defs>
+                  <linearGradient id="apexGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#ff2d6f" />
+                    <stop offset=".55" stop-color="#ff7a3d" />
+                    <stop offset="1" stop-color="#b44dff" />
+                  </linearGradient>
+                </defs>
+                <path id="apexPath" class="apex-track-bg" d="M70 232 L268 232 C318 232 350 214 356 182 L368 108 C374 72 352 48 318 54 L246 68 C218 73 208 94 220 116 L232 138 C240 154 226 168 208 164 L128 148 C100 142 88 118 100 96 L118 62 C127 45 112 31 94 36 L62 46 C40 53 30 74 30 96 L30 196 C30 218 46 232 70 232 Z" />
+                <path class="apex-track" d="M70 232 L268 232 C318 232 350 214 356 182 L368 108 C374 72 352 48 318 54 L246 68 C218 73 208 94 220 116 L232 138 C240 154 226 168 208 164 L128 148 C100 142 88 118 100 96 L118 62 C127 45 112 31 94 36 L62 46 C40 53 30 74 30 96 L30 196 C30 218 46 232 70 232 Z" />
+                <path class="apex-sector" d="M70 232 L268 232 C318 232 350 214 356 182 L368 108 C374 72 352 48 318 54 L246 68 C218 73 208 94 220 116 L232 138 C240 154 226 168 208 164 L128 148 C100 142 88 118 100 96 L118 62 C127 45 112 31 94 36 L62 46 C40 53 30 74 30 96 L30 196 C30 218 46 232 70 232 Z" />
+                <line x1="150" y1="222" x2="150" y2="242" stroke="#fff" stroke-width="2" stroke-dasharray="2 2" />
+                <g class="apex-corner"><circle cx="352" cy="214" r="8" /><text x="352" y="214">1</text></g>
+                <g class="apex-corner"><circle cx="384" cy="74" r="8" /><text x="384" y="74">2</text></g>
+                <g class="apex-corner"><circle cx="210" cy="88" r="8" /><text x="210" y="88">3</text></g>
+                <g class="apex-corner"><circle cx="246" cy="164" r="8" /><text x="246" y="164">4</text></g>
+                <g class="apex-corner"><circle cx="88" cy="122" r="8" /><text x="88" y="122">5</text></g>
+                <g class="apex-corner"><circle cx="104" cy="20" r="8" /><text x="104" y="20">6</text></g>
+                <g class="apex-corner"><circle cx="16" cy="218" r="8" /><text x="16" y="218">7</text></g>
+                <circle r="5" fill="#fff" style="filter: drop-shadow(0 0 6px #fff)">
+                  <animateMotion dur="6s" repeatCount="indefinite" rotate="auto"><mpath href="#apexPath" /></animateMotion>
+                </circle>
+              </svg>
+              <div class="apex-hud br"><span class="cyan" id="apexCornerInfo">T2 · RIGHT · SHARP</span><b>33 circuits</b>since 2017</div>
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-idx">02</span><span class="sep"></span><span>Data viz · Full-stack</span>
+                <span class="status"><i></i>Live</span>
+              </div>
+              <h3 class="work-title">Apex Atlas</h3>
+              <p class="work-tagline">Every Formula 1 circuit, mapped corner by corner.</p>
+              <p class="work-desc">
+                A dark, neon-lit F1 explorer with circuit maps drawn from real recorded laps. Pick any track raced since 2017 and it
+                opens into a full-screen view. Hover a numbered corner to light up that section and see its direction, sharpness and
+                distance from the start line. You can also follow each championship race by race, or look up any driver's career.
+              </p>
+              <ul class="facts">
+                <li><b>33</b><span>circuits, 30 with corner-level detail</span></li>
+                <li><b>SVG</b><span>hand-built track maps and points charts</span></li>
+                <li><b>0</b><span>servers needed: data exports to static JSON</span></li>
+              </ul>
+              <div class="chips">
+                <span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">Tailwind</span>
+                <span class="chip">Framer Motion</span><span class="chip">FastAPI</span><span class="chip">SQLAlchemy</span><span class="chip">PostgreSQL</span>
+              </div>
+              <div class="work-links">
+                <a class="btn btn-solid btn-sm" href="https://apex-atlas.onrender.com" target="_blank" rel="noopener">Live demo <svg class="icon arrow"><use href="#i-arrow" /></svg></a>
+                <a class="btn btn-ghost btn-sm" href="https://github.com/tharun-0106/apex-atlas" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github" /></svg> Source</a>
+              </div>
+              <p class="wake-note">↳ Free hosting: the first load can take ~30s to wake up.</p>
+            </div>
+          </article>
+
+          <!-- 03 · AI Investment Analyst -->
+          <article class="work reveal" style="--pa:#2fd5a0">
+            <div class="work-media v-ai" aria-hidden="true" data-cursor="Source ↗">
+              <svg class="ai-scatter" id="aiScatter" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"></svg>
+              <div class="ai-chat tilt">
+                <div class="ai-head"><span class="ai-logo"></span>Investment Analyst<span class="ai-model">ollama · RAG</span></div>
+                <div class="ai-body">
+                  <div class="ai-msg user" id="aiQ"></div>
+                  <div class="ai-ret" id="aiRet"></div>
+                  <div class="ai-msg bot" id="aiA"></div>
+                </div>
+              </div>
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-idx">03</span><span class="sep"></span><span>AI · Retrieval-augmented generation</span>
+                <span class="status src"><i></i>Source only</span>
+              </div>
+              <h3 class="work-title">AI Investment Analyst</h3>
+              <p class="work-tagline">Ask about startup funding and get answers grounded in live news, filings and reports.</p>
+              <p class="work-desc">
+                A RAG system for startup funding data. Scrapers pull investment news, RSS feeds, CSVs and PDF reports, with a
+                one-off bulk loader and a continuous daemon that deduplicates as it goes. Text is embedded and indexed with FAISS,
+                and a FastAPI service answers investor questions with an Ollama LLM, using retrieved context and per-session chat
+                history. The API and scrapers run as separate Docker services.
+              </p>
+              <ul class="facts">
+                <li><b>FAISS</b><span>vector index over scraped filings &amp; news</span></li>
+                <li><b>2</b><span>scrapers: bulk loader + live daemon with dedup</span></li>
+                <li><b>Docker</b><span>API and scrapers run as separate services</span></li>
+              </ul>
+              <div class="chips">
+                <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">FAISS</span><span class="chip">Ollama</span>
+                <span class="chip">SQLAlchemy</span><span class="chip">PostgreSQL</span><span class="chip">BeautifulSoup</span><span class="chip">PyMuPDF</span><span class="chip">Docker</span>
+              </div>
+              <div class="work-links">
+                <a class="btn btn-solid btn-sm" href="https://github.com/tharun-0106/AI-Investment-Analyst" target="_blank" rel="noopener">
+                  <svg class="icon"><use href="#i-github" /></svg> View source <svg class="icon arrow"><use href="#i-arrow" /></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 · Ambient Studio -->
+          <article class="work flip reveal" style="--pa:#e7a35a">
+            <div class="work-media v-ambient" aria-hidden="true" data-cursor="Live ↗">
+              <div class="mixer tilt">
+                <div class="mixer-head">
+                  <div class="mixer-clock" id="ambientClock">00:24:59</div>
+                  <div class="mixer-sub">preset · Midnight Study<br />sleep timer · fade 2.5s</div>
+                </div>
+                <div class="mixer-grid">
+                  <div class="layer on" data-cursor="toggle"><div class="layer-top">Rain <em>🌧️</em></div><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="vol" style="--v:72%"></div></div>
+                  <div class="layer" data-cursor="toggle"><div class="layer-top">Thunder <em>⚡</em></div><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="vol" style="--v:18%"></div></div>
+                  <div class="layer on" data-cursor="toggle"><div class="layer-top">Forest <em>🌲</em></div><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="vol" style="--v:40%"></div></div>
+                  <div class="layer" data-cursor="toggle"><div class="layer-top">Ocean <em>🌊</em></div><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="vol" style="--v:10%"></div></div>
+                  <div class="layer on" data-cursor="toggle"><div class="layer-top">Fire <em>🔥</em></div><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="vol" style="--v:55%"></div></div>
+                  <div class="layer" data-cursor="toggle"><div class="layer-top">Café <em>☕</em></div><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="vol" style="--v:25%"></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-idx">04</span><span class="sep"></span><span>Audio · Frontend</span>
+                <span class="status"><i></i>Live</span>
+              </div>
+              <h3 class="work-title">Ambient Studio</h3>
+              <p class="work-tagline">A lofi atmosphere and focus station for deep work, study and sleep.</p>
+              <p class="work-desc">
+                An ambient sound mixer with six layered loops: rain, thunder, forest, ocean, fireplace and café. A procedural
+                Web Audio engine stands in when the audio files can't load, so it keeps working offline. It also has a sleep timer
+                that fades out and ends with a 528&nbsp;Hz singing-bowl chime, a box-breathing coach, mood presets, and mixes you
+                can share as a URL.
+              </p>
+              <ul class="facts">
+                <li><b>6</b><span>mixable layers with natural volume drift</span></li>
+                <li><b>Offline</b><span>Web Audio synthesis fallback</span></li>
+                <li><b>?rain=50</b><span>shareable soundscapes via URL</span></li>
+              </ul>
+              <div class="chips">
+                <span class="chip">React 18</span><span class="chip">Vite</span><span class="chip">Web Audio API</span>
+                <span class="chip">Lucide</span><span class="chip">CSS glassmorphism</span>
+              </div>
+              <div class="work-links">
+                <a class="btn btn-solid btn-sm" href="https://ambient-studio-byi9.onrender.com/" target="_blank" rel="noopener">Live demo <svg class="icon arrow"><use href="#i-arrow" /></svg></a>
+                <a class="btn btn-ghost btn-sm" href="https://github.com/tharun-0106/Ambient-Studio" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github" /></svg> Source</a>
+              </div>
+              <p class="wake-note">↳ Free hosting: the first load can take ~30s to wake up.</p>
+            </div>
+          </article>
+
+          <!-- 05 · Clipr -->
+          <article class="work reveal" style="--pa:#2b8cff">
+            <div class="work-media v-clipr" aria-hidden="true" data-cursor="Live ↗">
+              <div class="clipr-app tilt">
+                <div class="clipr-logo"><i></i>Clipr</div>
+                <div class="clipr-input">
+                  <div class="url"><span>https://www.example.com/blog/2026/how-we-scaled-our-postgres-cluster?ref=newsletter&amp;utm_source=mail</span></div>
+                  <div class="clipr-btn">Shorten</div>
+                </div>
+                <div class="clipr-result">clipr/aZ3k9 <small>Copied ✓</small></div>
+                <div class="clipr-list">
+                  <div class="clipr-row"><div class="code">clipr/x7Qp2<small>github.com/tharun-0106/LegderLine</small></div><div class="bar"><b style="--w:82%"></b></div><div class="n">412</div></div>
+                  <div class="clipr-row"><div class="code">clipr/f1Atl<small>apex-atlas.onrender.com</small></div><div class="bar"><b style="--w:55%"></b></div><div class="n">276</div></div>
+                  <div class="clipr-row"><div class="code">clipr/lofi8<small>ambient-studio-byi9.onrender.com</small></div><div class="bar"><b style="--w:30%"></b></div><div class="n">149</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-idx">05</span><span class="sep"></span><span>Full-stack · REST</span>
+                <span class="status"><i></i>Live</span>
+              </div>
+              <h3 class="work-title">Clipr</h3>
+              <p class="work-tagline">A clean, minimal URL shortener with real-time click tracking.</p>
+              <p class="work-desc">
+                An Apple-inspired vanilla JS frontend on GitHub Pages that talks to a Dockerized Spring Boot REST API on Render,
+                backed by PostgreSQL on Neon. You can shorten any URL, track clicks, and manage or delete your links. The API is
+                documented with Swagger UI.
+              </p>
+              <ul class="facts">
+                <li><b>3-tier</b><span>Pages → Spring Boot → Postgres</span></li>
+                <li><b>4</b><span>REST endpoints, documented in Swagger</span></li>
+                <li><b>Docker</b><span>multi-stage build, deployed on Render</span></li>
+              </ul>
+              <div class="chips">
+                <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+                <span class="chip">Java 17</span><span class="chip">Spring Boot</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span>
+              </div>
+              <div class="work-links">
+                <a class="btn btn-solid btn-sm" href="https://tharun-0106.github.io/Clipr-UrlShorterningTool/" target="_blank" rel="noopener">Live demo <svg class="icon arrow"><use href="#i-arrow" /></svg></a>
+                <a class="btn btn-ghost btn-sm" href="https://github.com/tharun-0106/Clipr-UrlShorterningTool" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github" /></svg> Frontend</a>
+                <a class="btn btn-ghost btn-sm" href="https://github.com/tharun-0106/Clipr-backend" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github" /></svg> API</a>
+              </div>
+              <p class="wake-note">↳ The API runs on free hosting, so the first request can take ~30s.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- More projects -->
+        <div class="more reveal">
+          <div class="more-head">
+            <h3>More on GitHub</h3>
+            <a class="link-u" href="https://github.com/tharun-0106?tab=repositories" target="_blank" rel="noopener">All repositories <svg class="icon"><use href="#i-arrow" /></svg></a>
+          </div>
+          <a class="row-link" href="https://github.com/tharun-0106/Cryptographic-Failures-in-TLS" target="_blank" rel="noopener">
+            <span class="row-idx">06</span>
+            <span class="row-title">Cryptographic Failures in TLS</span>
+            <span class="row-desc">A Python exploration of how TLS goes wrong when its cryptography is misused.</span>
+            <span class="row-arrow"><svg class="icon"><use href="#i-arrow" /></svg></span>
+          </a>
+          <a class="row-link" href="https://github.com/tharun-0106/Data_Structures_and_Algorithms" target="_blank" rel="noopener">
+            <span class="row-idx">07</span>
+            <span class="row-title">Data Structures &amp; Algorithms</span>
+            <span class="row-desc">Implementations from the Design and Analysis of Algorithms course at Amrita.</span>
+            <span class="row-arrow"><svg class="icon"><use href="#i-arrow" /></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="section" id="about" style="background: var(--bg-2);">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-label" data-scramble>02 — About</span>
+            <h2 class="section-title">The person <span class="serif">behind it</span></h2>
+          </div>
+          <p class="section-note">Backend-leaning, detail-obsessed, and happiest when a system is boring because it just works.</p>
+        </div>
+
+        <div class="about-grid">
+          <div>
+            <p class="about-big" data-scroll-lit>
+              I like the <span class="serif">unglamorous</span> parts of software: the retry that mustn't double-charge,
+              the webhook that arrives late, the lock that quietly turns into a queue.
+            </p>
+            <div class="about-text reveal">
+              <p>
+                I'm <strong>Tharun</strong>, a Computer Science student at <strong>Amrita Vishwa Vidyapeetham, Coimbatore</strong>,
+                with strong foundations in data structures, algorithms and full-stack development.
+              </p>
+              <p>
+                Most of my work lives in the backend: <strong>Go</strong>, <strong>Java / Spring Boot</strong> and
+                <strong>Python / FastAPI</strong> on top of Postgres, with a growing interest in retrieval and LLM systems.
+                I care just as much about what sits on top, so I keep shipping frontends too, in React, TypeScript and plain JavaScript.
+              </p>
+            </div>
+            <ul class="principles reveal">
+              <li><span class="n">01</span><div><b>Prove it, don't hope it.</b><span>Invariants, chaos tests and benchmarks over "works on my machine".</span></div></li>
+              <li><span class="n">02</span><div><b>Ship it.</b><span>Three projects are deployed and running right now, not just sitting in repos.</span></div></li>
+              <li><span class="n">03</span><div><b>Make it feel good.</b><span>Motion, typography and small details matter, even in a URL shortener.</span></div></li>
+            </ul>
+          </div>
+
+          <div class="toolbox">
+            <div class="toolbox-head"><span>~/toolbox $ ls<span class="caret"></span></span><span class="dots"><i></i><i></i><i></i></span></div>
+            <div class="tool-group">
+              <h4><span>&gt;</span>Languages</h4>
+              <div class="tools">
+                <span class="tool main">Go</span><span class="tool main">Java</span><span class="tool main">Python</span>
+                <span class="tool">TypeScript</span><span class="tool">JavaScript</span><span class="tool">C++</span><span class="tool">SQL</span><span class="tool">Haskell</span>
+              </div>
+            </div>
+            <div class="tool-group">
+              <h4><span>&gt;</span>Backend</h4>
+              <div class="tools">
+                <span class="tool main">Spring Boot</span><span class="tool main">FastAPI</span><span class="tool">Node.js</span><span class="tool">Express</span>
+                <span class="tool">SQLAlchemy</span><span class="tool">Hibernate / JPA</span><span class="tool">REST</span>
+              </div>
+            </div>
+            <div class="tool-group">
+              <h4><span>&gt;</span>Frontend</h4>
+              <div class="tools">
+                <span class="tool main">React</span><span class="tool">Vite</span><span class="tool">Tailwind CSS</span><span class="tool">Framer Motion</span>
+                <span class="tool">Web Audio API</span><span class="tool">HTML / CSS</span>
+              </div>
+            </div>
+            <div class="tool-group">
+              <h4><span>&gt;</span>Data &amp; Infra</h4>
+              <div class="tools">
+                <span class="tool main">PostgreSQL</span><span class="tool">MySQL</span><span class="tool">MongoDB</span><span class="tool">SQLite</span>
+                <span class="tool">NATS JetStream</span><span class="tool main">Docker</span><span class="tool">GitHub Actions</span><span class="tool">Render</span><span class="tool">Linux</span>
+              </div>
+            </div>
+            <div class="tool-group">
+              <h4><span>&gt;</span>AI / ML</h4>
+              <div class="tools">
+                <span class="tool main">RAG</span><span class="tool">FAISS</span><span class="tool">Ollama</span><span class="tool">scikit-learn</span><span class="tool">Pandas</span><span class="tool">NumPy</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EDUCATION ===================== -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-label" data-scramble>03 — Education</span>
+            <h2 class="section-title">Learning, <span class="serif">formally</span></h2>
+          </div>
+          <p class="section-note">Consistently strong results at every level, plus a little extra outside the classroom.</p>
+        </div>
+
+        <div class="edu-grid">
+          <article class="card reveal">
+            <span class="card-glyph" aria-hidden="true">B</span>
+            <div class="card-top"><span>Aug 2024 — Present</span><span class="chip">Undergraduate</span></div>
+            <h3 class="card-title">B.Tech, Computer Science &amp; Engineering</h3>
+            <p class="card-sub">Amrita Vishwa Vidyapeetham · Coimbatore, TN</p>
+            <div class="score">
+              <div><b>8.71</b><span>CGPA</span></div>
+            </div>
+            <div class="tags">
+              <span class="chip">Data Structures &amp; Algorithms</span><span class="chip">Backend Systems</span><span class="chip">AI Integration</span>
+            </div>
+          </article>
+
+          <article class="card reveal" style="--d:.12s">
+            <span class="card-glyph" aria-hidden="true">S</span>
+            <div class="card-top"><span>Higher Secondary</span><span class="chip">School</span></div>
+            <h3 class="card-title">Senior Secondary &amp; Secondary</h3>
+            <p class="card-sub">Stanes Anglo Indian Higher Secondary School</p>
+            <div class="score">
+              <div><b>94.67<sup>%</sup></b><span>Class XII</span></div>
+              <div><b>92<sup>%</sup></b><span>Class X</span></div>
+            </div>
+            <div class="tags">
+              <span class="chip">Physics</span><span class="chip">Chemistry</span><span class="chip">Mathematics</span><span class="chip">Computer Science</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="certs">
+          <div class="cert reveal">
+            <div class="cert-badge"><svg><use href="#i-cert" /></svg></div>
+            <div><h4>Getting Started with Artificial Intelligence</h4><p>IBM SkillsBuild · Completed</p></div>
+          </div>
+          <div class="cert reveal" style="--d:.12s">
+            <div class="cert-badge"><svg><use href="#i-cert" /></svg></div>
+            <div><h4>The Complete Full-Stack Web Development Bootcamp</h4><p>Udemy · Completed</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="section contact" id="contact" style="background: var(--bg-2);">
+      <div class="container">
+        <span class="section-label" data-scramble>04 — Contact</span>
+        <div class="contact-head">
+          <h2 class="contact-big">
+            <span class="line"><span>Let's build</span></span>
+            <span class="line"><span>something <span class="serif">solid.</span></span></span>
+          </h2>
+          <a class="spin-badge magnetic" href="mailto:imtharun01@gmail.com" aria-label="Email Tharun" data-strength="0.3" data-cursor="Say hi">
+            <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+              <defs><path id="badgeCircle" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0" /></defs>
+              <text><textPath href="#badgeCircle" textLength="292" lengthAdjust="spacing">Open to work ✦ Say hello ✦ Open to work ✦ Say hello ✦ </textPath></text>
+            </svg>
+            <span class="core"><svg viewBox="0 0 24 24"><use href="#i-arrow" /></svg></span>
+          </a>
+        </div>
+
+        <div class="contact-grid">
+          <div class="reveal">
+            <div class="mail-card">
+              <span class="mail-label">Drop me a line</span>
+              <div class="mail-row">
+                <a class="mail-addr" href="mailto:imtharun01@gmail.com">imtharun01@gmail.com</a>
+                <button class="copy-btn" id="copyBtn" type="button"><svg class="icon"><use href="#i-copy" /></svg><span>Copy</span></button>
+              </div>
+            </div>
+            <div class="socials">
+              <a class="social" href="https://www.linkedin.com/in/tharun0106/" target="_blank" rel="noopener">
+                <svg class="brand-ic"><use href="#i-linkedin" /></svg>
+                <div><b>LinkedIn</b><span>in/tharun0106</span></div>
+                <span class="row-arrow"><svg class="icon"><use href="#i-arrow" /></svg></span>
+              </a>
+              <a class="social" href="https://github.com/tharun-0106" target="_blank" rel="noopener">
+                <svg class="brand-ic"><use href="#i-github" /></svg>
+                <div><b>GitHub</b><span>@tharun-0106</span></div>
+                <span class="row-arrow"><svg class="icon"><use href="#i-arrow" /></svg></span>
+              </a>
+            </div>
+          </div>
+
+          <form class="form reveal" id="contactForm" style="--d:.12s" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="cname">Your name</label>
+                <input id="cname" name="name" type="text" placeholder="Jane Doe" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="csubject">Subject</label>
+                <input id="csubject" name="subject" type="text" placeholder="Internship opportunity" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="cmsg">Message</label>
+              <textarea id="cmsg" name="message" placeholder="Tell me about the role, project or idea…" required></textarea>
+            </div>
+            <div class="form-foot">
+              <small>Opens your email app with the message filled in.</small>
+              <button class="btn btn-solid magnetic" data-strength="0.2" type="submit">Send message <svg class="icon"><use href="#i-send" /></svg></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> Tharun D · Designed &amp; built by hand</span>
+      <span class="mono kbd-hint">Press <kbd>T</kbd> to switch theme</span>
+      <a href="#top" class="to-top">Back to top <span class="row-arrow"><svg class="icon"><use href="#i-arrow" /></svg></span></a>
+    </div>
+    <div class="footer-giant" aria-hidden="true">
+      <span class="ch">T</span><span class="ch">h</span><span class="ch">a</span><span class="ch">r</span><span class="ch">u</span><span class="ch">n</span><span class="ch serif">D.</span>
+    </div>
+  </footer>
+
+  <!-- Floating back-to-top button (ring fills with scroll progress) -->
+  <div class="fab-wrap" id="fabWrap">
+    <span class="fab-pct" id="fabPct" aria-hidden="true">0%</span>
+    <button class="to-top-fab magnetic" id="toTop" type="button" aria-label="Back to top" title="Back to top" data-strength="0.35">
+      <svg class="fab-ring" viewBox="0 0 58 58" aria-hidden="true">
+        <circle class="fab-track" cx="29" cy="29" r="27" pathLength="100" />
+        <circle class="fab-bar" cx="29" cy="29" r="27" pathLength="100" />
+      </svg>
+      <span class="fab-arrow" aria-hidden="true">
+        <svg><use href="#i-arrow" /></svg>
+        <svg><use href="#i-arrow" /></svg>
+      </span>
+    </button>
+  </div>
+
+</body>
+</html>

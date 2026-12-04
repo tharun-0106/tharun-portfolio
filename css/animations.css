@@ -1,0 +1,84 @@
+/* =================================================================
+   animations.css — keyframes, reveal-on-scroll, entrance choreography
+   Everything here is disabled for prefers-reduced-motion (see bottom).
+   ================================================================= */
+
+/* ---------- Keyframes ---------- */
+@keyframes ping { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(1.8); opacity: 0; } }
+@keyframes drift { to { transform: translate(-6vw, 5vw) rotate(60deg) scale(1.08); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes scroll { to { transform: translateX(-50%); } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes blinkSoft { 50% { opacity: .35; } }
+@keyframes scrollCue { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(12px); opacity: 0; } 100% { opacity: 0; } }
+@keyframes pulseGlow { 50% { opacity: .55; } }
+@keyframes termScroll { to { transform: translateY(-50%); } }
+@keyframes drawTrack { to { stroke-dashoffset: 0; } }
+@keyframes sector { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1400; } }
+@keyframes ringPulse { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(3.2); opacity: 0; } }
+@keyframes rain { to { transform: translate(-12px, 50%); } }
+@keyframes eq { 0% { transform: scaleY(.15); } 100% { transform: scaleY(1); } }
+@keyframes typeUrl { 0% { max-width: 0; } 30%, 100% { max-width: 100%; } }
+@keyframes btnPress { 0%, 31% { transform: none; } 33% { transform: scale(.9); } 36%, 100% { transform: none; } }
+@keyframes popIn { 0%, 34% { opacity: 0; transform: translateY(8px) scale(.97); } 40%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.35); color: #0071e3; } 100% { transform: scale(1); } }
+@keyframes charIn { from { transform: translateY(110%) rotate(8deg); } to { transform: none; } }
+@keyframes charWave { 0% { transform: none; } 35% { transform: translateY(-.14em) rotate(-5deg) scale(1.04); } 70% { transform: translateY(.03em); } 100% { transform: none; } }
+@keyframes fadeUp { to { opacity: 1; transform: none; } }
+@keyframes chipIn { to { opacity: 1; transform: none; } }
+@keyframes lineDraw { to { transform: scaleX(1); } }
+@keyframes launch { 0% { transform: rotate(-45deg); } 45% { transform: translateY(-140%) rotate(-45deg); opacity: 1; } 46% { transform: translateY(140%) rotate(-45deg); opacity: 0; } 47% { opacity: 1; } 100% { transform: rotate(-45deg); } }
+
+/* ---------- Hero entrance (runs after the preloader) ---------- */
+.js .hn-word .ch { transform: translateY(110%); }
+.loaded .hn-word .ch { animation: charIn 1.1s var(--ease) forwards; animation-delay: calc(.05s + var(--i, 0) * .055s); }
+.hero-name.intro-done .hn-word .ch { animation: none; transform: none; }
+.hero-name.intro-done .hn-word .ch.wave { animation: charWave .7s var(--ease) both; }
+
+.js .hero-fade { opacity: 0; transform: translateY(18px); }
+.loaded .hero-fade { animation: fadeUp 1s var(--ease) forwards; animation-delay: var(--d, .6s); }
+
+.js .hero-bottom::before { transform: scaleX(0); }
+.loaded .hero-bottom::before { animation: lineDraw 1.4s var(--ease-io) .35s forwards; }
+
+/* ---------- Generic reveal ---------- */
+.js .reveal { opacity: 0; transform: translateY(32px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0s); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* Section titles wipe up through a mask */
+.js .section-head .section-title { clip-path: inset(0 0 100% 0); transform: translateY(40%); transition: clip-path 1.1s var(--ease-io) .1s, transform 1.1s var(--ease-io) .1s; }
+.js .section-head.in .section-title { clip-path: inset(-10% -5% -15% -5%); transform: none; }
+.js .section-head::after { transform: scaleX(0); transition: transform 1.4s var(--ease-io) .3s; }
+.js .section-head.in::after { transform: scaleX(1); }
+
+/* Project cards: the mockup un-crops, chips pop in one by one */
+.js .work .work-media { clip-path: inset(10% 10% 10% 10% round 22px); transition: clip-path 1.3s var(--ease-io) .1s; }
+.js .work.in .work-media { clip-path: inset(0 round 22px); }
+.js .work .chip { opacity: 0; transform: translateY(10px) scale(.85); }
+.js .work.in .chip { animation: chipIn .6s var(--ease-back) forwards; animation-delay: calc(.6s + var(--i, 0) * .05s); }
+
+/* Toolbox pills cascade */
+.js .toolbox .tool { opacity: 0; transform: translateY(8px) scale(.9); }
+.js .toolbox.in .tool { animation: chipIn .55s var(--ease-back) forwards; animation-delay: calc(.2s + var(--i, 0) * .025s); }
+
+/* Big contact headline lines rise */
+.js .contact-big .line > span { transform: translateY(110%); transition: transform 1.2s var(--ease); }
+.js .contact-big.in .line > span { transform: none; }
+.js .contact-big.in .line:nth-child(2) > span { transition-delay: .12s; }
+
+/* Footer giant name */
+.js .footer-giant .ch { transform: translateY(100%); opacity: 0; transition: transform 1s var(--ease), opacity 1s var(--ease), color .5s, -webkit-text-stroke-color .5s; transition-delay: calc(var(--i, 0) * .05s); }
+.js .footer-giant.in .ch { transform: none; opacity: 1; }
+.js .footer-giant.in .ch:hover { transform: translateY(-.08em) rotate(-4deg); transition-delay: 0s; }
+
+/* ---------- Reduced motion: show everything, animate nothing ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .js .reveal, .js .hero-fade, .js .work .chip, .js .toolbox .tool, .js .footer-giant .ch { opacity: 1; transform: none; }
+  .js .hn-word .ch, .js .contact-big .line > span { transform: none; }
+  .js .section-head .section-title, .js .work .work-media { clip-path: none; transform: none; }
+  .js .section-head::after, .js .hero-bottom::before { transform: none; }
+  .apex-track { stroke-dashoffset: 0; }
+  .preloader { display: none !important; }
+  .clipr-result { animation: none !important; opacity: 1; }
+}
