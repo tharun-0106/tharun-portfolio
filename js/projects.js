@@ -15,7 +15,7 @@
   function whenVisible(el, cb) {
     var state = { visible: false };
     new IntersectionObserver(function (es) {
-      state.visible = es[0].isIntersecting;
+      state.visible = es[es.length - 1].isIntersecting; // newest entry: fast scrolling can queue several
       if (state.visible && cb) cb();
     }, { threshold: 0.2 }).observe(el);
     return state;
@@ -118,11 +118,11 @@
   if (rail && !reduceMotion) {
     var steps = rail.querySelectorAll('.rail-step');
     var railVis = whenVisible(rail);
-    rail.classList.add('playing');
     (async function () {
       while (true) {
         while (!railVis.visible) await sleep(400);
         steps.forEach(function (st) { st.classList.remove('show'); });
+        rail.classList.add('playing'); // steps stay visible until the animation really starts
         await sleep(700);
         for (var k = 0; k < steps.length; k++) { steps[k].classList.add('show'); await sleep(480); }
         await sleep(5000);
