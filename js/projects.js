@@ -1,7 +1,8 @@
 /* =================================================================
    projects.js — live behaviour for each project mockup
-   01 LedgerLine terminal · 02 Apex Atlas HUD · 03 AI RAG chat ·
-   04 Ambient mixer · 05 Clipr counters
+   01 LedgerLine terminal · 02 API Gateway demo · 03 Railguard rules ·
+   04 Apex Atlas HUD · 05 AI RAG chat · 06 Ambient mixer ·
+   07 Clipr counters
    ================================================================= */
 (function () {
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -58,7 +59,78 @@
     ticks.textContent = rows.join('\n');
   }
 
-  /* ---------- 02 Apex Atlas: countdown + corner inspector ---------- */
+  /* ---------- 02 API Gateway: replays the run shown in the repo's demo.gif ---------- */
+  var gate = document.querySelector('.gate');
+  if (gate && !reduceMotion) { // the markup already shows the finished run
+    var gLog = document.getElementById('gateLog'), gBar = document.getElementById('gateBar');
+    var gUsed = document.getElementById('gateUsed'), gServed = document.getElementById('gateServed');
+    var gBilled = document.getElementById('gateBilled'), gState = document.getElementById('gateState');
+    var gw2 = document.getElementById('gateNodes').children[1];
+    var SERVED = [30, 66, 102, 155, 181, 205, 229, 255, 281, 299], LIMIT = 300;
+    var gateVis = whenVisible(gate);
+
+    var gSay = function (text, cls) {
+      var p = document.createElement('p');
+      p.textContent = text;
+      if (cls) p.className = cls;
+      gLog.appendChild(p);
+      while (gLog.children.length > 4) gLog.removeChild(gLog.firstChild);
+    };
+    var gSet = function (n) {
+      gUsed.textContent = n + ' / ' + LIMIT;
+      gServed.textContent = n;
+      gBar.style.width = (n / LIMIT * 100) + '%';
+    };
+    var gStatus = function (text, down) { gState.textContent = text; gState.classList.toggle('down', down); };
+
+    (async function () {
+      while (true) {
+        while (!gateVis.visible) await sleep(400);
+        gLog.textContent = ''; gBilled.textContent = '–'; gSet(0);
+        gStatus('3 gateways up', false);
+        gate.classList.add('running');
+        for (var s = 0; s < SERVED.length; s++) {
+          await sleep(800);
+          gSet(SERVED[s]);
+          gSay(String(s + 1).padStart(2) + 's  served ' + String(SERVED[s]).padStart(3) + '  refused ' + (s === 9 ? '447' : '  0'));
+          if (s === 2) {
+            await sleep(400);
+            gw2.classList.add('dead');
+            gStatus('gateway2 killed', true);
+            gSay('killing gateway2', 'bad');
+          }
+        }
+        gate.classList.remove('running');
+        await sleep(900);
+        gw2.classList.remove('dead');
+        gSay('starting gateway2 again');
+        await sleep(700);
+        gSet(LIMIT); gBilled.textContent = '292';
+        gStatus('quota held', false);
+        gSay('The quota held.', 'ok');
+        await sleep(5000);
+      }
+    })();
+  }
+
+  /* ---------- 03 Railguard: payments step through the retry rules ---------- */
+  var rail = document.getElementById('rail');
+  if (rail && !reduceMotion) {
+    var steps = rail.querySelectorAll('.rail-step');
+    var railVis = whenVisible(rail);
+    rail.classList.add('playing');
+    (async function () {
+      while (true) {
+        while (!railVis.visible) await sleep(400);
+        steps.forEach(function (st) { st.classList.remove('show'); });
+        await sleep(700);
+        for (var k = 0; k < steps.length; k++) { steps[k].classList.add('show'); await sleep(480); }
+        await sleep(5000);
+      }
+    })();
+  }
+
+  /* ---------- 04 Apex Atlas: countdown + corner inspector ---------- */
   var cd = document.getElementById('apexCountdown');
   if (cd) {
     var cdEnd = Date.now() + (5 * 86400 + 14 * 3600 + 22 * 60 + 41) * 1000;
@@ -90,7 +162,7 @@
     if (!reduceMotion) setInterval(function () { if (!hovering) setHot((current + 1) % corners.length); }, 1700);
   }
 
-  /* ---------- 03 AI Investment Analyst: retrieval + streamed answer ---------- */
+  /* ---------- 05 AI Investment Analyst: retrieval + streamed answer ---------- */
   var aiMedia = document.querySelector('.v-ai');
   if (aiMedia) {
     var svg = document.getElementById('aiScatter');
@@ -193,7 +265,7 @@
     if (reduceMotion) showFinal(); else runLoop();
   }
 
-  /* ---------- 04 Ambient Studio: sleep timer, toggles, volume drift ---------- */
+  /* ---------- 06 Ambient Studio: sleep timer, toggles, volume drift ---------- */
   var amb = document.getElementById('ambientClock');
   if (amb) {
     var left = 24 * 60 + 59;
@@ -218,7 +290,7 @@
     }, 1400);
   }
 
-  /* ---------- 05 Clipr: live click counters ---------- */
+  /* ---------- 07 Clipr: live click counters ---------- */
   var counters = document.querySelectorAll('.clipr-row');
   if (counters.length && !reduceMotion) {
     setInterval(function () {

@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#0a0a0b" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Tharun D — Software Engineer" />
-  <meta property="og:description" content="Backends that hold up under failure, and interfaces people enjoy using. LedgerLine, Apex Atlas, AI Investment Analyst, Ambient Studio, Clipr." />
+  <meta property="og:description" content="Backends that hold up under failure, and interfaces people enjoy using. LedgerLine, API Gateway, Railguard, Apex Atlas, AI Investment Analyst, Ambient Studio, Clipr." />
   <meta property="og:url" content="https://tharun-0106.github.io/tharun-portfolio/" />
   <meta name="twitter:card" content="summary" />
   <link rel="canonical" href="https://tharun-0106.github.io/tharun-portfolio/" />
@@ -146,7 +146,8 @@
             <p class="hero-text">
               Computer Science undergrad at <strong>Amrita Vishwa Vidyapeetham</strong>, working in
               <strong>Go, Java and Python</strong> on top of Postgres. Recently: a payment ledger that took
-              77,054 injected faults without losing a cent, and an F1 explorer that maps every corner of every circuit.
+              77,054 injected faults without losing a cent, an API gateway I crash on purpose to measure what breaks,
+              and a UPI payment router tested on simulated outages.
             </p>
             <div class="hero-ctas">
               <a href="#work" class="btn btn-solid magnetic" data-strength="0.2">See selected work
@@ -168,7 +169,7 @@
               <div class="stat-label">throughput from per-shard batched writes on a hot account</div>
             </div>
             <div class="stat">
-              <div class="stat-num"><span data-count="5">5</span></div>
+              <div class="stat-num"><span data-count="7">7</span></div>
               <div class="stat-label">featured projects, 3 of them live on the web</div>
             </div>
             <div class="stat">
@@ -188,6 +189,7 @@
           <span class="marquee-item">Go</span><span class="marquee-star">✦</span>
           <span class="marquee-item">Spring Boot</span><span class="marquee-star">✦</span>
           <span class="marquee-item serif">PostgreSQL</span><span class="marquee-star">✦</span>
+          <span class="marquee-item">Redis</span><span class="marquee-star">✦</span>
           <span class="marquee-item">FastAPI</span><span class="marquee-star">✦</span>
           <span class="marquee-item">React</span><span class="marquee-star">✦</span>
           <span class="marquee-item serif">TypeScript</span><span class="marquee-star">✦</span>
@@ -203,6 +205,7 @@
           <span class="marquee-item">Go</span><span class="marquee-star">✦</span>
           <span class="marquee-item">Spring Boot</span><span class="marquee-star">✦</span>
           <span class="marquee-item serif">PostgreSQL</span><span class="marquee-star">✦</span>
+          <span class="marquee-item">Redis</span><span class="marquee-star">✦</span>
           <span class="marquee-item">FastAPI</span><span class="marquee-star">✦</span>
           <span class="marquee-item">React</span><span class="marquee-star">✦</span>
           <span class="marquee-item serif">TypeScript</span><span class="marquee-star">✦</span>
@@ -225,7 +228,7 @@
             <span class="section-label" data-scramble>01 — Selected work</span>
             <h2 class="section-title">Things I've <span class="serif">built</span></h2>
           </div>
-          <p class="section-note">Five projects, from payment infrastructure to a lofi focus station. Three are live, so go try them.</p>
+          <p class="section-note">Seven projects, from payment infrastructure to a lofi focus station. Three are live, so go try them.</p>
         </div>
 
         <div class="work-list">
@@ -275,7 +278,111 @@
             </div>
           </article>
 
-          <!-- 02 · Apex Atlas -->
+          <!-- 02 · API Gateway -->
+          <article class="work flip reveal" style="--pa:#9b87ff">
+            <div class="work-media v-gate" aria-hidden="true" data-cursor="Source ↗">
+              <div class="gate tilt">
+                <div class="gate-head"><span>$ make demo</span><span class="gate-state" id="gateState">quota held</span></div>
+                <div class="gate-nodes" id="gateNodes">
+                  <div class="gate-node"><b>gateway1</b><small>:8090</small><div class="gate-flow"><i></i><i></i><i></i></div></div>
+                  <div class="gate-node"><b>gateway2</b><small>:8091</small><div class="gate-flow"><i></i><i></i><i></i></div></div>
+                  <div class="gate-node"><b>gateway3</b><small>:8092</small><div class="gate-flow"><i></i><i></i><i></i></div></div>
+                </div>
+                <div class="gate-quota">
+                  <div class="gate-quota-top"><span>redis · shared quota</span><span id="gateUsed">300 / 300</span></div>
+                  <div class="gate-bar"><b id="gateBar"></b></div>
+                </div>
+                <div class="gate-log" id="gateLog"><p> 9s  served 281  refused   0</p><p>10s  served 299  refused 447</p><p>starting gateway2 again</p><p class="ok">The quota held.</p></div>
+                <div class="gate-foot">
+                  <div><b>300</b><small>monthly limit</small></div>
+                  <div><b id="gateServed">300</b><small>served</small></div>
+                  <div><b id="gateBilled">292</b><small>billed after crash</small></div>
+                </div>
+              </div>
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-idx">02</span><span class="sep"></span><span>Distributed systems</span>
+                <span class="status src"><i></i>Source only</span>
+              </div>
+              <h3 class="work-title">API Gateway</h3>
+              <p class="work-tagline">Several gateways share one quota and one bill. I crash them under load and measure how far off both end up.</p>
+              <p class="work-desc">
+                Customers pay for a number of requests a month, so every gateway has to agree on what is left. The live quota
+                sits in Redis behind Lua scripts, and the permanent usage record is in Postgres. A gateway can check Redis on
+                every request, or borrow a batch of quota and serve it from memory. Crash tests kill gateways and Redis under
+                load, then compare the bill with every request the backends received.
+              </p>
+              <ul class="facts">
+                <li><b>0</b><span>billing errors in 15,310 requests when gateways stop cleanly</span></li>
+                <li><b>~1 s</b><span>of one gateway's billing lost when it crashes</span></li>
+                <li><b>6.0→2.4 ms</b><span>median latency with batching, Redis 2 ms away (simulated)</span></li>
+              </ul>
+              <div class="chips">
+                <span class="chip">Go</span><span class="chip">Redis</span><span class="chip">Lua</span><span class="chip">PostgreSQL</span>
+                <span class="chip">Docker Compose</span><span class="chip">Prometheus</span><span class="chip">GitHub Actions</span>
+              </div>
+              <div class="work-links">
+                <a class="btn btn-solid btn-sm" href="https://github.com/tharun-0106/Api-Gateway" target="_blank" rel="noopener">
+                  <svg class="icon"><use href="#i-github" /></svg> View source <svg class="icon arrow"><use href="#i-arrow" /></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 · Railguard -->
+          <article class="work reveal" style="--pa:#22b8dc">
+            <div class="work-media v-rail" aria-hidden="true" data-cursor="Source ↗">
+              <div class="rail tilt" id="rail">
+                <div class="rail-head"><span class="rail-logo"></span>Railguard<span class="rail-tag">simulated UPI outage</span></div>
+                <div class="rail-pay">
+                  <div class="rail-row"><span class="rail-step">PSP A</span><span class="rail-step bad">technical decline</span><span class="rail-step">PSP C</span><span class="rail-step ok">paid ✓</span></div>
+                  <small>Retried once, at a different PSP</small>
+                </div>
+                <div class="rail-pay">
+                  <div class="rail-row"><span class="rail-step">PSP B</span><span class="rail-step warn">pending</span><span class="rail-step">status check</span><span class="rail-step ok">paid ✓</span></div>
+                  <small>Never retried while pending, so no double charge</small>
+                </div>
+                <div class="rail-pay">
+                  <div class="rail-row"><span class="rail-step">PSP A</span><span class="rail-step bad">business decline</span><span class="rail-step">stop</span></div>
+                  <small>Never retried</small>
+                </div>
+                <div class="rail-cmp">
+                  <div class="rail-cmp-title">Payment success during the outage</div>
+                  <div class="rail-cmp-row"><span>Baseline</span><div class="bar"><b style="--w:59.1%"></b></div><span class="n">59.1%</span></div>
+                  <div class="rail-cmp-row us"><span>Railguard</span><div class="bar"><b style="--w:74.3%"></b></div><span class="n">74.3%</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-idx">03</span><span class="sep"></span><span>Payment routing · Research</span>
+                <span class="status src"><i></i>Source only</span>
+              </div>
+              <h3 class="work-title">Railguard</h3>
+              <p class="work-tagline">A UPI payment router that keeps more payments going through in an outage, without charging anyone twice.</p>
+              <p class="work-desc">
+                For each payment, Railguard picks a payment provider (PSP) and decides which pending payments get one of the few
+                status checks NPCI allows. Routing uses Thompson sampling that accounts for payments still pending. A technical
+                decline gets one retry at another PSP, but a pending payment never does. A simulator tests it on outages kept out
+                of tuning, and a Spring Boot service runs the same router code.
+              </p>
+              <ul class="facts">
+                <li><b>+15.2 pts</b><span>success in a simulated replay of the March 2025 UPI outage</span></li>
+                <li><b>0</b><span>double charges or NPCI limit violations in 2,700 simulated runs</span></li>
+                <li><b>727,856</b><span>states of the TLA+ safety model checked, no errors</span></li>
+              </ul>
+              <div class="chips">
+                <span class="chip">Java 21</span><span class="chip">Spring Boot</span><span class="chip">PostgreSQL 16</span><span class="chip">TLA+</span>
+                <span class="chip">Testcontainers</span><span class="chip">Gatling</span><span class="chip">Prometheus</span><span class="chip">Grafana</span>
+              </div>
+              <div class="work-links">
+                <a class="btn btn-solid btn-sm" href="https://github.com/tharun-0106/Railguard" target="_blank" rel="noopener">
+                  <svg class="icon"><use href="#i-github" /></svg> View source <svg class="icon arrow"><use href="#i-arrow" /></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 · Apex Atlas -->
           <article class="work flip reveal" style="--pa:#ff2d6f">
             <div class="work-media v-apex" aria-hidden="true" data-cursor="Live ↗">
               <div class="apex-hud tl"><span class="red">● NEXT GRAND PRIX</span><b id="apexCountdown">05d 14h 22m 41s</b></div>
@@ -306,7 +413,7 @@
             </div>
             <div class="work-body">
               <div class="work-meta">
-                <span class="work-idx">02</span><span class="sep"></span><span>Data viz · Full-stack</span>
+                <span class="work-idx">04</span><span class="sep"></span><span>Data viz · Full-stack</span>
                 <span class="status"><i></i>Live</span>
               </div>
               <h3 class="work-title">Apex Atlas</h3>
@@ -333,7 +440,7 @@
             </div>
           </article>
 
-          <!-- 03 · AI Investment Analyst -->
+          <!-- 05 · AI Investment Analyst -->
           <article class="work reveal" style="--pa:#2fd5a0">
             <div class="work-media v-ai" aria-hidden="true" data-cursor="Source ↗">
               <svg class="ai-scatter" id="aiScatter" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"></svg>
@@ -348,7 +455,7 @@
             </div>
             <div class="work-body">
               <div class="work-meta">
-                <span class="work-idx">03</span><span class="sep"></span><span>AI · Retrieval-augmented generation</span>
+                <span class="work-idx">05</span><span class="sep"></span><span>AI · Retrieval-augmented generation</span>
                 <span class="status src"><i></i>Source only</span>
               </div>
               <h3 class="work-title">AI Investment Analyst</h3>
@@ -375,7 +482,7 @@
             </div>
           </article>
 
-          <!-- 04 · Ambient Studio -->
+          <!-- 06 · Ambient Studio -->
           <article class="work flip reveal" style="--pa:#e7a35a">
             <div class="work-media v-ambient" aria-hidden="true" data-cursor="Live ↗">
               <div class="mixer tilt">
@@ -395,7 +502,7 @@
             </div>
             <div class="work-body">
               <div class="work-meta">
-                <span class="work-idx">04</span><span class="sep"></span><span>Audio · Frontend</span>
+                <span class="work-idx">06</span><span class="sep"></span><span>Audio · Frontend</span>
                 <span class="status"><i></i>Live</span>
               </div>
               <h3 class="work-title">Ambient Studio</h3>
@@ -423,7 +530,7 @@
             </div>
           </article>
 
-          <!-- 05 · Clipr -->
+          <!-- 07 · Clipr -->
           <article class="work reveal" style="--pa:#2b8cff">
             <div class="work-media v-clipr" aria-hidden="true" data-cursor="Live ↗">
               <div class="clipr-app tilt">
@@ -442,7 +549,7 @@
             </div>
             <div class="work-body">
               <div class="work-meta">
-                <span class="work-idx">05</span><span class="sep"></span><span>Full-stack · REST</span>
+                <span class="work-idx">07</span><span class="sep"></span><span>Full-stack · REST</span>
                 <span class="status"><i></i>Live</span>
               </div>
               <h3 class="work-title">Clipr</h3>
@@ -478,13 +585,13 @@
             <a class="link-u" href="https://github.com/tharun-0106?tab=repositories" target="_blank" rel="noopener">All repositories <svg class="icon"><use href="#i-arrow" /></svg></a>
           </div>
           <a class="row-link" href="https://github.com/tharun-0106/Cryptographic-Failures-in-TLS" target="_blank" rel="noopener">
-            <span class="row-idx">06</span>
+            <span class="row-idx">08</span>
             <span class="row-title">Cryptographic Failures in TLS</span>
             <span class="row-desc">A Python exploration of how TLS goes wrong when its cryptography is misused.</span>
             <span class="row-arrow"><svg class="icon"><use href="#i-arrow" /></svg></span>
           </a>
           <a class="row-link" href="https://github.com/tharun-0106/Data_Structures_and_Algorithms" target="_blank" rel="noopener">
-            <span class="row-idx">07</span>
+            <span class="row-idx">09</span>
             <span class="row-title">Data Structures &amp; Algorithms</span>
             <span class="row-desc">Implementations from the Design and Analysis of Algorithms course at Amrita.</span>
             <span class="row-arrow"><svg class="icon"><use href="#i-arrow" /></svg></span>
@@ -554,8 +661,8 @@
             <div class="tool-group">
               <h4><span>&gt;</span>Data &amp; Infra</h4>
               <div class="tools">
-                <span class="tool main">PostgreSQL</span><span class="tool">MySQL</span><span class="tool">MongoDB</span><span class="tool">SQLite</span>
-                <span class="tool">NATS JetStream</span><span class="tool main">Docker</span><span class="tool">GitHub Actions</span><span class="tool">Render</span><span class="tool">Linux</span>
+                <span class="tool main">PostgreSQL</span><span class="tool">Redis</span><span class="tool">MySQL</span><span class="tool">MongoDB</span><span class="tool">SQLite</span>
+                <span class="tool">NATS JetStream</span><span class="tool main">Docker</span><span class="tool">GitHub Actions</span><span class="tool">Prometheus</span><span class="tool">Grafana</span><span class="tool">Render</span><span class="tool">Linux</span>
               </div>
             </div>
             <div class="tool-group">
